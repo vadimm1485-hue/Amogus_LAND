@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10151d">
+  <title>Amogus_LAND — Minecraft сервер</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --panel: #151e29;
+      --panel2: #1b2835;
+      --text: #f3f6fa;
+      --muted: #a9b5c3;
+      --accent: #ffb13b;
+      --green: #67df9a;
+      --line: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(35,103,135,.22), transparent 38rem),
+        radial-gradient(ellipse at 90% 20%, rgba(255,177,59,.10), transparent 32rem),
+        var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(11,16,23,.82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .3px; }
+    .logo {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border-radius: 12px; background: linear-gradient(145deg, #ffca65, #e66c35);
+      color: #17120d; font-size: 21px; box-shadow: 0 7px 25px rgba(255,145,54,.22);
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: 14px; }
+    .links a:hover { color: var(--accent); }
+    .hero { padding: 92px 0 76px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center; padding: 7px 13px;
+      border: 1px solid rgba(103,223,154,.25); border-radius: 999px;
+      color: var(--green); background: rgba(103,223,154,.07); font-size: 13px;
+    }
+    h1 { margin: 20px 0 12px; font-size: clamp(42px, 8vw, 76px); line-height: 1.04; letter-spacing: -2px; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 18px; }
+    .actions { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px;
+      border-radius: 12px; font-weight: 750; background: var(--accent); color: #21170a;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+    section { padding: 45px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { margin: 0 0 5px; font-size: clamp(27px, 4vw, 36px); }
+    .section-head p { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: linear-gradient(160deg, rgba(255,255,255,.045), transparent 65%), var(--panel);
+      border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+    }
+    .world-icon {
+      width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px;
+      background: var(--panel2); font-size: 25px; margin-bottom: 15px;
+    }
+    .card h3 { margin: 0 0 7px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); }
+    .tag {
+      display: inline-block; margin-top: 15px; padding: 5px 9px; border-radius: 8px;
+      color: var(--green); background: rgba(103,223,154,.08); font-size: 12px; font-weight: 700;
+    }
+    .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .rule { display: flex; gap: 13px; align-items: flex-start; padding: 17px; border-radius: 15px; background: var(--panel); border: 1px solid var(--line); }
+    .num { flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(255,177,59,.12); color: var(--accent); font-weight: 850; }
+    .rule strong { display: block; margin-bottom: 2px; }
+    .rule span:last-child { color: var(--muted); font-size: 14px; }
+    .connect {
+      padding: 27px; border-radius: 20px; border: 1px solid rgba(255,177,59,.2);
+      background: linear-gradient(120deg, rgba(255,177,59,.10), rgba(103,223,154,.05)), var(--panel);
+    }
+    .address {
+      margin-top: 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 15px; border-radius: 12px; background: #0b1118; border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere;
+    }
+    .copy { border: 0; border-radius: 9px; padding: 9px 12px; cursor: pointer; background: var(--accent); color: #21170a; font-weight: 800; }
+    footer { margin-top: 40px; padding: 26px 0; color: var(--muted); border-top: 1px solid var(--line); text-align: center; font-size: 13px; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .rules { grid-template-columns: 1fr; }
+      nav { align-items: flex-start; padding: 14px 0; flex-direction: column; }
+      .links { gap: 14px; }
+      .hero { padding: 65px 0 50px; }
+      .address { align-items: stretch; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#home"><span class="logo">🚀</span><span>AMOGUS_LAND</span></a>
+        <div class="links">
+          <a href="#worlds">Миры</a>
+          <a href="#rules">Правила</a>
+          <a href="#join">Как зайти</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="eyebrow">🟢 Minecraft-сервер открыт</div>
+      <h1>Добро пожаловать<br>в <span>Amogus_LAND</span></h1>
+      <p class="lead">Твой мир приключений: выживай, исследуй новые измерения, строй вместе с друзьями и создавай свою историю!</p>
+      <div class="actions">
+        <a class="btn" href="#join">Как подключиться</a>
+        <a class="btn secondary" href="#rules">Прочитать правила</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="worlds">
+      <div class="section-head">
+        <h2>Наши миры</h2>
+        <p>Выбирай место для своего приключения.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="world-icon">🏠</div>
+          <h3>Hub — Главный хаб</h3>
+          <p>Место встречи игроков, меню режимов и полезная информация о сервере.</p>
+          <span class="tag">Точка входа</span>
+        </article>
+        <article class="card">
+          <div class="world-icon">🌲</div>
+          <h3>Survival — Выживание</h3>
+          <p>Добывай ресурсы, строй дом, исследуй мир и развивайся вместе с другими игроками.</p>
+          <span class="tag">Основной режим</span>
+        </article>
+        <article class="card">
+          <div class="world-icon">🔥</div>
+          <h3>Nether — Незер</h3>
+          <p>Опасное измерение с уникальными ресурсами и испытаниями.</p>
+          <span class="tag">Другое измерение</span>
+        </article>
+        <article class="card">
+          <div class="world-icon">🐉</div>
+          <h3>The End — Энд</h3>
+          <p>Таинственное измерение, где можно встретить эндерменов и исследовать острова.</p>
+          <span class="tag">Другое измерение</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="rules">
+      <div class="section-head">
+        <h2>Правила сервера</h2>
+        <p>Соблюдай правила, чтобы игра оставалась честной и комфортной для всех.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><span class="num">1</span><span><strong>Уважай игроков</strong><span>Не оскорбляй, не трави и не провоцируй других.</span></span></div>
+        <div class="rule"><span class="num">2</span><span><strong>Без читов и багов</strong><span>Не используй читы, запрещённые модификации и эксплуатацию ошибок.</span></span></div>
+        <div class="rule"><span class="num">3</span><span><strong>Не мешай игре</strong><span>Не спамь, не флуди и не засоряй чат рекламой.</span></span></div>
+        <div class="rule"><span class="num">4</span><span><strong>Не гриферить</strong><span>Не разрушай чужие постройки и не забирай чужие вещи без разрешения.</span></span></div>
+        <div class="rule"><span class="num">5</span><span><strong>Играй честно</strong><span>Не обманывай игроков при обменах и сделках.</span></span></div>
+        <div class="rule"><span class="num">6</span><span><strong>Слушай администрацию</strong><span>Выполняй обоснованные требования администрации и сообщай о проблемах.</span></span></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="join">
+      <div class="connect">
+        <div class="section-head">
+          <h2>Присоединяйся к нам!</h2>
+          <p>Адрес сервера для подключения в Minecraft Java Edition:</p>
+        </div>
+        <div class="address">
+          <span id="server-address">cried-diffusion.tun.ply.gg:25565</span>
+          <button class="copy" onclick="copyAddress()">Копировать</button>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Сервер должен быть включён, а Playit Agent — запущен. Адрес может измениться, если поменяется туннель Playit.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Amogus_LAND · Minecraft — игра Mojang Studios. Сайт сообщества, неофициальный проект.
+  </footer>
+
+  <script>
+    function copyAddress() {
+      const address = document.getElementById('server-address').textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(address).then(() => {
+          document.querySelector('.copy').textContent = 'Скопировано!';
+          setTimeout(() => document.querySelector('.copy').textContent = 'Копировать', 1600);
+        }).catch(() => alert('Адрес сервера: ' + address));
+      } else {
+        alert('Адрес сервера: ' + address);
+      }
+    }
+  </script>
+</body>
+</html>
