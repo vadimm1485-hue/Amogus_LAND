@@ -82,6 +82,11 @@
       color: var(--green); background: rgba(103,223,154,.08); font-size: 12px; font-weight: 700;
     }
     .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .page-screen[hidden] { display: none !important; }
+    .donate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .donate-price { margin-top: 18px; color: var(--accent); font-size: 30px; font-weight: 850; }
+    .donate-note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+    .links a.active { color: var(--accent); }
     .rule { display: flex; gap: 13px; align-items: flex-start; padding: 17px; border-radius: 15px; background: var(--panel); border: 1px solid var(--line); }
     .num { flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: rgba(255,177,59,.12); color: var(--accent); font-weight: 850; }
     .rule strong { display: block; margin-bottom: 2px; }
@@ -100,6 +105,7 @@
     @media (max-width: 760px) {
       .grid { grid-template-columns: 1fr; }
       .rules { grid-template-columns: 1fr; }
+      .donate-grid { grid-template-columns: 1fr; }
       nav { align-items: flex-start; padding: 14px 0; flex-direction: column; }
       .links { gap: 14px; }
       .hero { padding: 65px 0 50px; }
@@ -113,26 +119,30 @@
       <nav>
         <a class="brand" href="#home"><span class="logo">🚀</span><span>AMOGUS_LAND</span></a>
         <div class="links">
-          <a href="#worlds">Миры</a>
-          <a href="#rules">Правила</a>
-          <a href="#join">Как зайти</a>
+          <a href="#" data-page="home">Главная</a>
+          <a href="#" data-page="worlds">Миры</a>
+          <a href="#" data-page="rules">Правила</a>
+          <a href="#" data-page="home">Как зайти</a>
+          <a href="#" data-page="donates">💎 Донаты</a>
         </div>
       </nav>
     </div>
   </header>
 
   <main>
+    <div class="page-screen" id="page-home">
     <section class="hero wrap" id="home">
       <div class="eyebrow">🟢 Minecraft-сервер открыт</div>
       <h1>Добро пожаловать<br>в <span>Amogus_LAND</span></h1>
       <p class="lead">Твой мир приключений: выживай, исследуй новые измерения, строй вместе с друзьями и создавай свою историю!</p>
       <div class="actions">
-        <a class="btn" href="#join">Как подключиться</a>
-        <a class="btn secondary" href="#rules">Прочитать правила</a>
+        <a class="btn" href="#join" data-page="home">Как подключиться</a>
+        <a class="btn" href="#" data-page="donates">💎 Магазин донатов</a>
+        <a class="btn secondary" href="#" data-page="rules">Прочитать правила</a>
       </div>
     </section>
 
-    <section class="wrap" id="worlds">
+    <section class="wrap page-screen" id="page-worlds" hidden>
       <div class="section-head">
         <h2>Наши миры</h2>
         <p>Выбирай место для своего приключения.</p>
@@ -165,7 +175,7 @@
       </div>
     </section>
 
-    <section class="wrap" id="rules">
+    <section class="wrap page-screen" id="page-rules" hidden>
       <div class="section-head">
         <h2>Правила сервера</h2>
         <p>Соблюдай правила, чтобы игра оставалась честной и комфортной для всех.</p>
@@ -193,6 +203,30 @@
         <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Сервер должен быть включён, а Playit Agent — запущен. Адрес может измениться, если поменяется туннель Playit.</p>
       </div>
     </section>
+    </div>
+    <section class="wrap page-screen" id="page-donates" hidden>
+      <div class="section-head">
+        <h2>💎 Магазин донатов</h2>
+        <p>Выбери привилегию CREATIVE для своего аккаунта.</p>
+      </div>
+      <div class="grid donate-grid">
+        <article class="card">
+          <div class="world-icon">✨</div>
+          <h3>CREATIVE — 30 дней</h3>
+          <p>Привилегия CREATIVE на 30 дней.</p>
+          <div class="donate-price">50 ₽</div>
+          <span class="tag">На 30 дней</span>
+        </article>
+        <article class="card">
+          <div class="world-icon">👑</div>
+          <h3>CREATIVE — навсегда</h3>
+          <p>Постоянная привилегия CREATIVE.</p>
+          <div class="donate-price">200 ₽</div>
+          <span class="tag">Навсегда</span>
+        </article>
+      </div>
+      <p class="donate-note">Оплата и автоматическая выдача привилегий пока не подключены.</p>
+    </section>
   </main>
 
   <footer>
@@ -200,6 +234,28 @@
   </footer>
 
   <script>
+
+    function showPage(name) {
+      document.querySelectorAll('.page-screen').forEach(screen => {
+        screen.hidden = screen.id !== 'page-' + name;
+      });
+      document.querySelectorAll('[data-page]').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + name);
+    }
+
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+
+    const initialPage = location.hash.replace('#', '');
+    showPage(['home', 'worlds', 'rules', 'donates'].includes(initialPage) ? initialPage : 'home');
+
     function copyAddress() {
       const address = document.getElementById('server-address').textContent;
       if (navigator.clipboard && window.isSecureContext) {
