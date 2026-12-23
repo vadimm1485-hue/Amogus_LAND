@@ -44,6 +44,7 @@
       color: #17120d; font-size: 21px; box-shadow: 0 7px 25px rgba(255,145,54,.22);
     }
     .links { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: 14px; }
+    .links a { transition: color .18s ease; }
     .links a:hover { color: var(--accent); }
     .hero { padding: 92px 0 76px; text-align: center; }
     .eyebrow {
@@ -58,9 +59,9 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px;
       border-radius: 12px; font-weight: 750; background: var(--accent); color: #21170a;
-      transition: transform .18s ease, filter .18s ease;
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
     }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 8px 22px rgba(255,177,59,.15); }
     .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
     section { padding: 45px 0; }
     .section-head { margin-bottom: 22px; }
@@ -70,6 +71,31 @@
     .card {
       background: linear-gradient(160deg, rgba(255,255,255,.045), transparent 65%), var(--panel);
       border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,177,59,.28);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+    .page-screen[hidden] { display: none !important; }
+    .page-screen.is-leaving { animation: pageFadeOut .18s ease both; }
+    .page-screen.is-entering { animation: pageFadeIn .32s ease both; }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pageFadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-5px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
     .world-icon {
       width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px;
@@ -117,12 +143,12 @@
   <header>
     <div class="wrap">
       <nav>
-        <a class="brand" href="#home"><span class="logo">🚀</span><span>AMOGUS_LAND</span></a>
+        <a class="brand" href="#home" data-page="home"><span class="logo">🚀</span><span>AMOGUS_LAND</span></a>
         <div class="links">
           <a href="#" data-page="home">Главная</a>
           <a href="#" data-page="worlds">Миры</a>
           <a href="#" data-page="rules">Правила</a>
-          <a href="#" data-page="home">Как зайти</a>
+          <a href="#join" data-join>Как зайти</a>
           <a href="#" data-page="donates">💎 Донаты</a>
         </div>
       </nav>
@@ -136,12 +162,26 @@
       <h1>Добро пожаловать<br>в <span>Amogus_LAND</span></h1>
       <p class="lead">Твой мир приключений: выживай, исследуй новые измерения, строй вместе с друзьями и создавай свою историю!</p>
       <div class="actions">
-        <a class="btn" href="#join" data-page="home">Как подключиться</a>
+        <a class="btn" href="#join" data-join>Как подключиться</a>
         <a class="btn" href="#" data-page="donates">💎 Магазин донатов</a>
         <a class="btn secondary" href="#" data-page="rules">Прочитать правила</a>
       </div>
     </section>
 
+    <section class="wrap" id="join">
+      <div class="connect">
+        <div class="section-head">
+          <h2>Присоединяйся к нам!</h2>
+          <p>Адрес сервера для подключения в Minecraft Java Edition:</p>
+        </div>
+        <div class="address">
+          <span id="server-address">cried-diffusion.tun.ply.gg:25565</span>
+          <button class="copy" onclick="copyAddress()">Копировать</button>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Сервер должен быть включён, а Playit Agent — запущен. Адрес может измениться, если поменяется туннель Playit.</p>
+      </div>
+    </section>
+    </div>
     <section class="wrap page-screen" id="page-worlds" hidden>
       <div class="section-head">
         <h2>Наши миры</h2>
@@ -190,20 +230,6 @@
       </div>
     </section>
 
-    <section class="wrap" id="join">
-      <div class="connect">
-        <div class="section-head">
-          <h2>Присоединяйся к нам!</h2>
-          <p>Адрес сервера для подключения в Minecraft Java Edition:</p>
-        </div>
-        <div class="address">
-          <span id="server-address">cried-diffusion.tun.ply.gg:25565</span>
-          <button class="copy" onclick="copyAddress()">Копировать</button>
-        </div>
-        <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Сервер должен быть включён, а Playit Agent — запущен. Адрес может измениться, если поменяется туннель Playit.</p>
-      </div>
-    </section>
-    </div>
     <section class="wrap page-screen" id="page-donates" hidden>
       <div class="section-head">
         <h2>💎 Магазин донатов</h2>
@@ -235,15 +261,56 @@
 
   <script>
 
-    function showPage(name) {
-      document.querySelectorAll('.page-screen').forEach(screen => {
-        screen.hidden = screen.id !== 'page-' + name;
-      });
+    const validPages = ['home', 'worlds', 'rules', 'donates'];
+
+    let pageTransitionId = 0;
+
+    function showPage(name, updateHistory = true) {
+      if (!validPages.includes(name)) name = 'home';
+
+      const target = document.getElementById('page-' + name);
+      const current = document.querySelector('main > .page-screen:not([hidden])');
+
       document.querySelectorAll('[data-page]').forEach(link => {
         link.classList.toggle('active', link.dataset.page === name);
       });
+
+      if (updateHistory && location.hash !== '#' + name) {
+        history.pushState({ page: name }, '', '#' + name);
+      }
+
+      if (current === target) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const transitionId = ++pageTransitionId;
+      if (current) {
+        current.classList.remove('is-entering');
+        current.classList.add('is-leaving');
+      }
+
+      const showTarget = () => {
+        if (transitionId !== pageTransitionId) return;
+        if (current) {
+          current.hidden = true;
+          current.classList.remove('is-leaving');
+        }
+        target.hidden = false;
+        target.classList.remove('is-leaving');
+        target.classList.add('is-entering');
+        window.setTimeout(() => {
+          if (transitionId === pageTransitionId) target.classList.remove('is-entering');
+        }, 360);
+      };
+
+      if (current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setTimeout(showTarget, 180);
+      } else {
+        showTarget();
+      }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      history.replaceState(null, '', '#' + name);
     }
 
     document.querySelectorAll('[data-page]').forEach(link => {
@@ -253,8 +320,32 @@
       });
     });
 
-    const initialPage = location.hash.replace('#', '');
-    showPage(['home', 'worlds', 'rules', 'donates'].includes(initialPage) ? initialPage : 'home');
+    document.querySelectorAll('[data-join]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        showPage('home');
+        history.replaceState({ page: 'home' }, '', '#join');
+        document.getElementById('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      const page = location.hash.slice(1);
+      if (page === 'join') {
+        showPage('home', false);
+        document.getElementById('join').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        showPage(page, false);
+      }
+    });
+
+    const initialPage = location.hash.slice(1);
+    if (initialPage === 'join') {
+      showPage('home', false);
+      document.getElementById('join').scrollIntoView();
+    } else {
+      showPage(initialPage, false);
+    }
 
     function copyAddress() {
       const address = document.getElementById('server-address').textContent;
